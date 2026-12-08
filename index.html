@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#8fd3f4">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Stuitertuin</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="speelveld">
+    <canvas id="veld" role="img" aria-label="Tuin met stuiterende bal, bloemenringen, muziektegels en kuilen. Tik om te stuiteren."></canvas>
+
+    <div id="hud" hidden>
+      <div id="stand">★ <b id="score">0</b><small>reeks <b id="reeks">0</b></small></div>
+      <div id="baan"><progress id="voortgang" max="1" value="0" aria-label="Voortgang"></progress><span aria-hidden="true">🏁</span></div>
+      <button id="b-pauze" aria-label="Pauze"><span></span><span></span></button>
+      <p id="hint">Tik om te stuiteren</p>
+      <button id="b-stuiter">Stuiter</button>
+    </div>
+
+    <section id="p-start" class="paneel" hidden>
+      <h1>Stuitertuin</h1>
+      <p>Stuiter de bal door de bloemen!</p>
+      <button id="b-speel" class="hoofd">Speel</button>
+      <button id="b-kies">Kies ronde</button>
+      <button class="geluid"></button>
+      <small id="versie"></small>
+    </section>
+
+    <section id="p-kies" class="paneel breed" hidden>
+      <h2>Kies ronde</h2>
+      <div id="werelden"></div>
+      <h3 id="ballen-kop">Ballen</h3>
+      <div id="ballen"></div>
+      <button id="b-terug" class="licht">Terug</button>
+    </section>
+
+    <section id="p-pauze" class="paneel" hidden>
+      <h2>Pauze</h2>
+      <button id="b-doorgaan" class="hoofd">Verder spelen</button>
+      <button class="geluid"></button>
+      <button class="naar-start licht">Naar start</button>
+    </section>
+
+    <section id="p-einde" class="paneel" hidden>
+      <h2 id="e-titel"></h2>
+      <p id="e-sterren" role="img"></p>
+      <p id="e-score"></p>
+      <p id="e-bal"></p>
+      <button id="b-verder" class="uitslag hoofd">Verder</button>
+      <button id="b-opnieuw" class="uitslag">Opnieuw</button>
+      <button class="uitslag naar-start licht">Naar start</button>
+    </section>
+
+    <div id="bewaar" hidden role="alert">Bewaren lukt nu niet <button id="b-bewaar">Probeer opnieuw</button></div>
+    <div id="meld" class="alleen-lezer" aria-live="polite"></div>
+  </main>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
